@@ -4,16 +4,16 @@ license="MIT"
 
 [[mods]]
 modId="p3rmod"
-version="1.0.0"
+version="6.2.0"
 displayName="Persona 3 Reload Mod"
 description='''
-Summon Personas with the Evoker, battle 13 tiers of Shadows, defeat Full Moon Bosses for 5x+ Persona EXP, and challenge Strega (Takaya & Jin).
+Persona summon and combat mod for Minecraft 1.20.1.
 '''
 
 [[dependencies.p3rmod]]
     modId="forge"
     mandatory=true
-    versionRange="[47,)"
+    versionRange="[47.4.0,48)"
     ordering="NONE"
     side="BOTH"
 
@@ -27,6 +27,6 @@ Summon Personas with the Evoker, battle 13 tiers of Shadows, defeat Full Moon Bo
 [[dependencies.p3rmod]]
     modId="geckolib"
     mandatory=true
-    versionRange="[4.4,)"
+    versionRange="[4.8.3,5)"
     ordering="AFTER"
     side="BOTH"
