@@ -21,25 +21,20 @@ public class ModBlocks {
             DeferredRegister.create(ForgeRegistries.BLOCKS, P3RMod.MODID);
 
     public static final RegistryObject<Block> VELVET_DOOR = registerBlock("velvet_door",
-            () -> new VelvetDoorBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_BLUE)
-                    .strength(-1.0f, 3600000.0f)
-                    .lightLevel(s -> 13)
-                    .sound(SoundType.AMETHYST)));
+            () -> new VelvetDoorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE)
+                    .strength(-1.0f, 3600000.0f).lightLevel(s -> 13).sound(SoundType.AMETHYST)));
 
     public static final RegistryObject<Block> TARTARUS_STAIRS = registerBlock("tartarus_stairs",
-            () -> new TartarusStairsBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_CYAN)
-                    .strength(-1.0f, 3600000.0f)
-                    .lightLevel(s -> 14)
-                    .sound(SoundType.GLASS)));
+            () -> new TartarusStairsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN)
+                    .strength(-1.0f, 3600000.0f).lightLevel(s -> 14).sound(SoundType.GLASS)));
 
     public static final RegistryObject<Block> TARTARUS_CLOCK = registerBlock("tartarus_clock",
-            () -> new TartarusClockBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.GOLD)
-                    .strength(-1.0f, 3600000.0f)
-                    .lightLevel(s -> 15)
-                    .sound(SoundType.AMETHYST_CLUSTER)));
+            () -> new TartarusClockBlock(BlockBehaviour.Properties.of().mapColor(MapColor.GOLD)
+                    .strength(-1.0f, 3600000.0f).lightLevel(s -> 15).sound(SoundType.AMETHYST_CLUSTER)));
+
+    public static final RegistryObject<Block> TARTARUS_PORTAL = registerBlock("tartarus_portal",
+            () -> new TartarusPortalBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN)
+                    .strength(-1.0f, 3600000.0f).lightLevel(s -> 15).sound(SoundType.GLASS)));
 
     private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block) {
         RegistryObject<T> reg = BLOCKS.register(name, block);
@@ -47,7 +42,5 @@ public class ModBlocks {
         return reg;
     }
 
-    public static void register(IEventBus bus) {
-        BLOCKS.register(bus);
-    }
+    public static void register(IEventBus bus) { BLOCKS.register(bus); }
 }
