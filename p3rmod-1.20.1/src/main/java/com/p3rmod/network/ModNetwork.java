@@ -37,6 +37,12 @@ public class ModNetwork {
                 .encoder(DamagePopupS2CPacket::encode)
                 .consumerMainThread(DamagePopupS2CPacket::handle)
                 .add();
+
+        INSTANCE.messageBuilder(DarkHourFogS2CPacket.class, packetId++, NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(DarkHourFogS2CPacket::decode)
+                .encoder(DarkHourFogS2CPacket::encode)
+                .consumerMainThread(DarkHourFogS2CPacket::handle)
+                .add();
     }
 
     public static <MSG> void sendToServer(MSG message) {
