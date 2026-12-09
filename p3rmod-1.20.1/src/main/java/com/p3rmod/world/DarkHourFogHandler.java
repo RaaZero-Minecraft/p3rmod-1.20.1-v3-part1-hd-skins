@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -22,7 +23,7 @@ public class DarkHourFogHandler {
     }
 
     public static void tick(ServerLevel level) {
-        if (!level.dimension().location().equals(net.minecraft.resources.ResourceLocation.withDefaultNamespace("overworld"))) return;
+        if (!level.dimension().equals(Level.OVERWORLD)) return;
         P3RWorldSavedData data = P3RWorldSavedData.get(level);
         if (data.isNyxAvatarDefeated() || !isMidnight(level)) return;
 
