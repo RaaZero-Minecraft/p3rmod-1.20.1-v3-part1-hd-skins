@@ -1,0 +1,11 @@
+{
+  "type": "p3rmod:tartarus",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "minecraft:the_end",
+      "layers": [],
+      "structure_overrides": []
+    }
+  }
+}

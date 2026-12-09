@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Specification-Title: p3rmod
+Specification-Vendor: p3rmod
+Specification-Version: 1
+Implementation-Title: p3rmod
+Implementation-Version: 1.0.0
+Implementation-Vendor: p3rmod
+

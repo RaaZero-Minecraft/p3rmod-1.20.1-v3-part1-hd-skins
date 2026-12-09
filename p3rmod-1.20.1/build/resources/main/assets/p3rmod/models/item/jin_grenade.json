@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "p3rmod:item/jin_grenade"
+  }
+}
