@@ -1,16 +1,20 @@
 package com.p3rmod.world;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.saveddata.SavedData;
 
-public class P3RWorldSavedData extends SavedData {
+import java.util.HashSet;
+import java.util.Set;
+
+public class P3RWorldSavedData extends net.minecraft.world.level.saveddata.SavedData {
     private boolean nyxAvatarDefeated;
+    private final Set<Integer> defeatedBossFloors = new HashSet<>();
 
     public static P3RWorldSavedData load(CompoundTag tag) {
         P3RWorldSavedData data = new P3RWorldSavedData();
         data.nyxAvatarDefeated = tag.getBoolean("nyxAvatarDefeated");
+        int[] floors = tag.getIntArray("defeatedBossFloors");
+        for (int floor : floors) data.defeatedBossFloors.add(floor);
         return data;
     }
 
@@ -22,26 +26,30 @@ public class P3RWorldSavedData extends SavedData {
     public boolean isNyxAvatarDefeated() { return nyxAvatarDefeated; }
 
     public void sealDarkHour() {
-        if (!nyxAvatarDefeated) {
-            nyxAvatarDefeated = true;
-            setDirty();
-        }
+        nyxAvatarDefeated = true;
+        setDirty();
+    }
+
+    public boolean isBossFloorDefeated(int floor) {
+        return defeatedBossFloors.contains(floor);
+    }
+
+    public void markBossFloorDefeated(int floor) {
+        defeatedBossFloors.add(floor);
+        setDirty();
     }
 
     public void resetForTesting() {
         nyxAvatarDefeated = false;
+        defeatedBossFloors.clear();
         setDirty();
-    }
-
-    public boolean isDarkHourAllowed(MinecraftServer server) {
-        ServerLevel overworld = server.overworld();
-        P3RWorldSavedData data = get(overworld);
-        return !data.isNyxAvatarDefeated();
     }
 
     @Override
     public CompoundTag save(CompoundTag tag) {
         tag.putBoolean("nyxAvatarDefeated", nyxAvatarDefeated);
+        int[] floors = defeatedBossFloors.stream().mapToInt(Integer::intValue).sorted().toArray();
+        tag.putIntArray("defeatedBossFloors", floors);
         return tag;
     }
 }

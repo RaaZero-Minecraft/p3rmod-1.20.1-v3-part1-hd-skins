@@ -1,0 +1,18 @@
+{
+  "tartarus": {
+    "maxFloor": 263,
+    "floorSize": 45,
+    "bossArenaSize": 33,
+    "blocks": [
+      { "id": "teberu", "name": "テベル", "from": 1, "to": 44, "floor": "mossy_stone_bricks", "accent": "moss_block" },
+      { "id": "arqa", "name": "アルカ", "from": 45, "to": 68, "floor": "red_nether_bricks", "accent": "crimson_nylium" },
+      { "id": "yabbashah", "name": "ヤバザ", "from": 69, "to": 118, "floor": "deepslate_tiles", "accent": "amethyst_block" },
+      { "id": "tziah", "name": "ツィア", "from": 119, "to": 144, "floor": "sandstone", "accent": "dark_prismarine" },
+      { "id": "harabah", "name": "ハラバ", "from": 145, "to": 198, "floor": "quartz_bricks", "accent": "sea_lantern" },
+      { "id": "adamah", "name": "アダマ", "from": 199, "to": 263, "floor": "end_stone_bricks", "accent": "obsidian" }
+    ],
+    "floors": [
+      {"from":1,"to":263,"clockFloor":true,"clockEvery":10,"bossFloor":true,"bossEvery":10,"portalLock":true,"nyxFloor":263}
+    ]
+  }
+}
